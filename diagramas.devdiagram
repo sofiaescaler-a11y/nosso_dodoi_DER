@@ -1,0 +1,156 @@
+{
+	"version": 1,
+	"pages": [
+		{
+			"id": "p1",
+			"name": "Fluxograma",
+			"shapes": [
+				{
+					"id": "smx9b5kj05miq",
+					"kind": "table",
+					"w": 220,
+					"title": "usuario",
+					"rows": "id INT PK \nnome VARCHAR(100)\nemail VARCHAR(150)\nsenha varchar(20)\ntel varchar(15)\ncpf varchar(15)\nstatus boolean",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 190,
+					"y": -10
+				},
+				{
+					"id": "smx9b9pdgboai",
+					"kind": "table",
+					"w": 220,
+					"title": "tutor",
+					"rows": "id INT PK\nid_usuario INT FK\ncpf varchar(15)\n",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 50,
+					"y": 270
+				},
+				{
+					"id": "smx9bnabv5das",
+					"kind": "table",
+					"w": 220,
+					"title": "veterinario",
+					"rows": "id INT PK\nid_usuario INT FK\nnome varchar(100)\ntel varchar(15)\nespecialidade (100)\n",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 520,
+					"y": 190
+				},
+				{
+					"id": "smx9d3jwjqkzg",
+					"kind": "table",
+					"w": 220,
+					"title": "pet",
+					"rows": "id INT PK\nid_tutor FK\nnome varchar(100)\nespecie varchar(50)\nraça varchar(20)\nidade INT\ncuidados text\nstatus boolean\n",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 50,
+					"y": 470
+				},
+				{
+					"id": "smx9det2cuz3v",
+					"kind": "table",
+					"w": 220,
+					"title": "horario_vet",
+					"rows": "id INT PK\nid_veterinario FK\ndia_semana varchar(20)\nhora_inicio time\nhora_fim time\nalmoco_inicio time\nalmoco_fim time",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 350,
+					"y": 380
+				},
+				{
+					"id": "smx9dhnk316p7",
+					"kind": "table",
+					"w": 220,
+					"title": "agendamento",
+					"rows": "id INT PK\nid_pet INT FK\nid_veterinario INT FK\ndata date\nhorario time\nstatus varchar(50)\nobservacao text\n",
+					"fill": "#FFFFFF",
+					"stroke": "#2C5282",
+					"head": "#2C5282",
+					"h": 60,
+					"x": 210,
+					"y": 840
+				}
+			],
+			"links": [
+				{
+					"id": "lmx9b9o4l2uel",
+					"from": "smx9b5kj05miq",
+					"fromSide": "auto",
+					"start": "one",
+					"end": "zeroOne",
+					"dash": false,
+					"to": "smx9b9pdgboai",
+					"toSide": "auto",
+					"text": "possui"
+				},
+				{
+					"id": "lmx9bn8j3wjk7",
+					"from": "smx9b5kj05miq",
+					"fromSide": "auto",
+					"start": "one",
+					"end": "zeroOne",
+					"dash": false,
+					"to": "smx9bnabv5das",
+					"toSide": "auto",
+					"text": "possui"
+				},
+				{
+					"id": "lmx9d3ebpjapx",
+					"from": "smx9b9pdgboai",
+					"fromSide": "auto",
+					"start": "one",
+					"end": "many",
+					"dash": false,
+					"to": "smx9d3jwjqkzg",
+					"toSide": "auto",
+					"text": "cadastra"
+				},
+				{
+					"id": "lmx9des6zwafc",
+					"from": "smx9bnabv5das",
+					"fromSide": "auto",
+					"start": "one",
+					"end": "zeroMany",
+					"dash": false,
+					"to": "smx9det2cuz3v",
+					"toSide": "auto"
+				},
+				{
+					"id": "lmx9dhn19irx1",
+					"from": "smx9d3jwjqkzg",
+					"fromSide": "auto",
+					"start": "one",
+					"end": "many",
+					"dash": false,
+					"to": "smx9dhnk316p7",
+					"toSide": "auto",
+					"text": "recebe"
+				},
+				{
+					"id": "lmx9dmlv1gcu1",
+					"from": "smx9bnabv5das",
+					"fromSide": "bottom",
+					"start": "one",
+					"end": "zeroMany",
+					"dash": false,
+					"to": "smx9dhnk316p7",
+					"toSide": "auto",
+					"text": "atende"
+				}
+			]
+		}
+	]
+}
